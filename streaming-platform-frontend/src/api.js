@@ -126,4 +126,37 @@ export const api = {
     const data = await handleRes(res);
     return data.trending || [];
   },
+
+  async getSubscriptionPlans() {
+    const res = await fetch(`${API_BASE}/api/subscription/plans`, { headers: getHeaders(false) });
+    const data = await handleRes(res);
+    return data.plans || [];
+  },
+
+  async getMySubscription() {
+    const res = await fetch(`${API_BASE}/api/subscription/me`, { headers: getHeaders(true) });
+    return handleRes(res);
+  },
+
+  async upgradeSubscription(planId) {
+    const res = await fetch(`${API_BASE}/api/subscription/upgrade`, {
+      method: 'POST',
+      headers: getHeaders(true),
+      body: JSON.stringify({ planId }),
+    });
+    return handleRes(res);
+  },
+
+  async cancelSubscription() {
+    const res = await fetch(`${API_BASE}/api/subscription/cancel`, {
+      method: 'POST',
+      headers: getHeaders(true),
+    });
+    return handleRes(res);
+  },
+
+  async getSubscriptionPayments() {
+    const res = await fetch(`${API_BASE}/api/subscription/payments`, { headers: getHeaders(true) });
+    return handleRes(res);
+  },
 };

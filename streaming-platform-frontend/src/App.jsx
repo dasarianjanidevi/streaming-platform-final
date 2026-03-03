@@ -10,6 +10,7 @@ import Sports from './pages/Sports'
 import ContentDetail from './pages/ContentDetail'
 import Watchlist from './pages/Watchlist'
 import Search from './pages/Search'
+import Subscription from './pages/Subscription'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="sports" element={<Sports />} />
         <Route path="watchlist" element={<Watchlist />} />
         <Route path="search" element={<Search />} />
+        <Route path="subscription" element={<Subscription />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

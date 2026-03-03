@@ -72,6 +72,9 @@ export default function Navbar() {
               {menuOpen && (
                 <div className={styles.dropdown}>
                   <p className={styles.email}>{user?.email}</p>
+                  <Link to="/subscription" onClick={() => setMenuOpen(false)}>
+                    Subscription
+                  </Link>
                   <button onClick={handleLogout}>Logout</button>
                 </div>
               )}

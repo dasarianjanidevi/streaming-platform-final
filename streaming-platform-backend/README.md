@@ -220,6 +220,9 @@ Add body: `{ "contentId", "contentType" }` (contentType: movie, series, sports, 
 |--------|--------------------|---------------|------|
 | GET    | /subscription/plans| List plans    | No   |
 | POST   | /subscription/upgrade | Upgrade    | Yes  |
+| GET    | /subscription/me   | Current subscription | Yes |
+| POST   | /subscription/cancel | Cancel subscription (back to Free) | Yes |
+| GET    | /subscription/payments | Payment history | Yes |
 
 Upgrade body: `{ "planId" }`
 
